@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kontakto Digital Academy për kurse, pyetje dhe bashkëpunime.">
+    <title>Kontakti | Digital Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Digital Academy</h1>
+        <button class="nav-toggle" type="button" aria-label="Hap menynë" aria-expanded="false" aria-controls="main-nav">
+            <span></span><span></span><span></span>
+        </button>
+        <nav id="main-nav">
+            <a href="index.html">Ballina</a>
+            <a href="index.html#kurset">Kurset</a>
+            <a href="about.html">Rreth nesh</a>
+            <a href="contact.html">Kontakti</a>
+        </nav>
+        <a href="index.html#kyqja" class="butoni">Kyçu në kurs</a>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div>
+                <span class="eyebrow">Na kontaktoni</span>
+                <h2>Le të ndërtim diçka të bukur së bashku.</h2>
+                <p>Na shkruani për kurse, regjistrim apo bashkëpunime. Ekipi ynë do të përgjigjet sa më shpejt.</p>
+            </div>
+        </section>
+
+        <section class="contact-layout">
+            <div class="contact-info">
+                <article class="info-card">
+                    <span class="info-icon">✉</span>
+                    <div><h3>Email</h3><p>digitalacademy@gmail.com</p></div>
+                </article>
+                <article class="info-card">
+                    <span class="info-icon">◷</span>
+                    <div><h3>Oraret</h3><p>E hënë — E premte, 09:00–17:00</p></div>
+                </article>
+                <article class="info-card">
+                    <span class="info-icon">⌖</span>
+                    <div><h3>Vendndodhja</h3><p>Prishtinë, Kosovë</p></div>
+                </article>
+            </div>
+
+            <form class="contact-form">
+                <h2>Dërgo një mesazh</h2>
+                <label for="contact-name">Emri</label>
+                <input id="contact-name" type="text" placeholder="Shkruaj emrin tënd" required>
+
+                <label for="contact-email">Email</label>
+                <input id="contact-email" type="email" placeholder="emri@example.com" required>
+
+                <label for="contact-subject">Tema</label>
+                <input id="contact-subject" type="text" placeholder="Për çfarë po na shkruan?">
+
+                <label for="contact-message">Mesazhi</label>
+                <textarea id="contact-message" rows="6" placeholder="Shkruaj mesazhin këtu..." required></textarea>
+
+                <button type="submit" class="butoni">Dërgo mesazhin</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <h3>Digital Academy</h3>
+        <p>Mëso, krijo dhe zhvillo.</p>
+        <p>© 2026 Digital Academy</p>
+    </footer>
+
+    <script>
+        const navToggle = document.querySelector('.nav-toggle');
+        const nav = document.querySelector('#main-nav');
+        navToggle?.addEventListener('click', () => {
+            const isOpen = nav.classList.toggle('open');
+            navToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        const form = document.querySelector('.contact-form');
+        form?.addEventListener('submit', event => {
+            event.preventDefault();
+            const button = form.querySelector('button');
+            button.textContent = 'Mesazhi u dërgua!';
+            button.disabled = true;
+            setTimeout(() => {
+                button.textContent = 'Dërgo mesazhin';
+                button.disabled = false;
+                form.reset();
+            }, 2200);
+        });
+    </script>
+</body>
+</html>
